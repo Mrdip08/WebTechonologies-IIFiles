@@ -1,0 +1,7 @@
+<?php
+// Question 43 — Exception Handling
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q43 - Exception Handling</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 43: Exception Handling</h1><p>Use try, catch, throw and finally to handle invalid input.</p><hr>
+<?php $message='';if(isset($_POST['age'])){try{$age=filter_var($_POST['age'],FILTER_VALIDATE_INT);if($age===false)throw new InvalidArgumentException('Age must be an integer.');if($age<0)throw new InvalidArgumentException('Age cannot be negative.');if($age<18)throw new DomainException('You must be at least 18.');$message='Valid age.';}catch(Throwable $e){$message=$e->getMessage();}finally{$message.=' (Validation completed.)';}} ?>
+<form method="post">Age <input name="age" required><button>Validate</button></form><?=htmlspecialchars($message)?>
+</body></html>

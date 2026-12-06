@@ -1,0 +1,7 @@
+<?php
+// Question 29 — Student Names Array Operations
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q29 - Student Names Array Operations</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 29: Student Names Array Operations</h1><p>Demonstrate count, search, sort, reverse, add, remove and unique operations on ten student names.</p><hr>
+<?php $names=['Ram','Sita','Hari','Gita','Ram','Nabin','Asha','Bikash','Mina','Hari'];$original=$names;$found=array_search($_GET['find']??'Sita',$names,true);$asc=$names;sort($asc);$desc=$names;rsort($desc);$reverse=array_reverse($names);$added=$names;$added[]='Anil';$removed=$names;array_pop($removed);$unique=array_values(array_unique($names));function show($a){return htmlspecialchars(implode(', ',$a));} ?>
+Original (<?=count($original)?>): <?=show($original)?><br>Search index: <?=var_export($found,true)?><br>Ascending: <?=show($asc)?><br>Descending: <?=show($desc)?><br>Reversed: <?=show($reverse)?><br>After adding Anil: <?=show($added)?><br>After removing last: <?=show($removed)?><br>Unique: <?=show($unique)?>
+</body></html>

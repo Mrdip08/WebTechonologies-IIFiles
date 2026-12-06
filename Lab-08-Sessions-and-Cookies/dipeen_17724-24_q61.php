@@ -1,0 +1,7 @@
+<?php
+// Question 61 — Session Timeout
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q61 - Session Timeout</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 61: Session Timeout</h1><p>Destroy a session after inactivity and redirect to login.</p><hr>
+<?php session_start();$timeout=60; if(isset($_SESSION['last_activity'])&&time()-$_SESSION['last_activity']>$timeout){$_SESSION=[];session_destroy();header('Location: '.$_SERVER['PHP_SELF'].'?expired=1');exit;}$_SESSION['last_activity']=time();if(isset($_POST['logout'])){$_SESSION=[];session_destroy();header('Location: '.$_SERVER['PHP_SELF']);exit;}if(isset($_POST['login'])){$_SESSION['logged_in']=true;$_SESSION['last_activity']=time();} ?>
+<?php if(isset($_GET['expired']))echo 'Session expired due to inactivity. Please log in again.';if(empty($_SESSION['logged_in'])): ?><form method="post"><button name="login">Start demo session</button></form><?php else: ?><h3>Session is active</h3><p>Session timeout: <?=$timeout?> seconds of inactivity. Reload after 60 seconds to test.</p><form method="post"><button name="logout">Logout</button></form><?php endif; ?>
+</body></html>

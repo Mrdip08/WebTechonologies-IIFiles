@@ -1,0 +1,7 @@
+<?php
+// Question 48 — CV Upload
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q48 - CV Upload</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 48: CV Upload</h1><p>Upload a CV allowing PDF/DOC/DOCX up to 1 MB.</p><hr>
+<?php $message='';if(isset($_FILES['cv'])&&$_FILES['cv']['error']!==UPLOAD_ERR_NO_FILE){$f=$_FILES['cv'];$ext=strtolower(pathinfo($f['name'],PATHINFO_EXTENSION));$allowed=['pdf','doc','docx'];if($f['error']!==UPLOAD_ERR_OK)$message='Upload error.';elseif($f['size']>1024*1024)$message='Maximum file size is 1 MB.';elseif(!in_array($ext,$allowed,true))$message='Only PDF, DOC and DOCX files are allowed.';else{$dir=__DIR__.'/uploads';if(!is_dir($dir))mkdir($dir,0755,true);$name=bin2hex(random_bytes(8)).'.'.$ext;if(move_uploaded_file($f['tmp_name'],$dir.'/'.$name))$message='CV uploaded successfully.';else $message='Could not save file.';}} ?>
+<form method="post" enctype="multipart/form-data"><input type="file" name="cv" accept=".pdf,.doc,.docx" required><button>Upload CV</button></form><?=htmlspecialchars($message)?>
+</body></html>

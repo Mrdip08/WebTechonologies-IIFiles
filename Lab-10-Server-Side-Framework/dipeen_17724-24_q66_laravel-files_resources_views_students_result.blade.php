@@ -1,0 +1,1 @@
+<!DOCTYPE html><html><head><title>Registration Result</title></head><body><h1>Validated Student Details</h1><p>Name: {{ $data['name'] }}</p><p>Email: {{ $data['email'] }}</p><p>Course: {{ $data['course'] }}</p></body></html>

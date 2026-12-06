@@ -1,0 +1,1 @@
+<h1>Edit Student</h1><form method="POST" action="{{ route('students.update', $student) }}">@csrf @method('PUT') @include('students.form')<button>Update</button></form>

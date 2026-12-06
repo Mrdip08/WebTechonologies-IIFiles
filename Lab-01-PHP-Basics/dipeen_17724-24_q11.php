@@ -1,0 +1,7 @@
+<?php
+// Question 11 — Triangle or Parallelogram Area
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q11 - Triangle or Parallelogram Area</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 11: Triangle or Parallelogram Area</h1><p>Calculate triangle or parallelogram area from base, height and shape.</p><hr>
+<?php function shapeArea(float $b,float $h,string $shape):float{if($shape==='triangle')return $b*$h/2;if($shape==='parallelogram')return $b*$h;throw new InvalidArgumentException('Select a valid shape.');} if(isset($_POST['base'],$_POST['height'],$_POST['shape'])){try{$result=shapeArea((float)$_POST['base'],(float)$_POST['height'],$_POST['shape']);}catch(Throwable $e){$error=$e->getMessage();}} ?>
+<form method="post">Base <input name="base" type="number" min="0" step="any" required> Height <input name="height" type="number" min="0" step="any" required><select name="shape"><option value="triangle">Triangle</option><option value="parallelogram">Parallelogram</option></select><button>Calculate</button></form><?php if(isset($error))echo $error;if(isset($result))echo "Area: $result"; ?>
+</body></html>

@@ -1,0 +1,7 @@
+<?php
+// Question 24 — Student Mark Sheet with Multidimensional Array
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q24 - Student Mark Sheet with Multidimensional Array</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 24: Student Mark Sheet with Multidimensional Array</h1><p>Store student information and subject marks in a multidimensional array and display a calculated mark sheet.</p><hr>
+<?php $students=[['name'=>'Ram','marks'=>['PHP'=>80,'DBMS'=>75,'Networking'=>85]],['name'=>'Sita','marks'=>['PHP'=>90,'DBMS'=>88,'Networking'=>92]]]; ?>
+<table border="1" cellpadding="8"><tr><th>Name</th><th>PHP</th><th>DBMS</th><th>Networking</th><th>Total</th><th>Percentage</th></tr><?php foreach($students as $s): $total=array_sum($s['marks']); ?><tr><td><?=htmlspecialchars($s['name'])?></td><?php foreach($s['marks'] as $m): ?><td><?=$m?></td><?php endforeach; ?><td><?=$total?></td><td><?=number_format($total/3,2)?>%</td></tr><?php endforeach; ?></table>
+</body></html>

@@ -1,0 +1,7 @@
+<?php
+// Question 05 — Area of a Triangle
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q05 - Area of a Triangle</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 05: Area of a Triangle</h1><p>Create a function that accepts triangle base and height and returns its area.</p><hr>
+<?php function triangleArea(float $base,float $height):float{return 0.5*$base*$height;} $answer=null;if(isset($_POST['base'],$_POST['height'])){$b=(float)$_POST['base'];$h=(float)$_POST['height'];if($b>=0&&$h>=0)$answer=triangleArea($b,$h);else $error="Values cannot be negative.";} ?>
+<form method="post">Base <input name="base" type="number" min="0" step="any" required> Height <input name="height" type="number" min="0" step="any" required><button>Find area</button></form><?php if(isset($error))echo $error;if($answer!==null)echo "Triangle area: $answer"; ?>
+</body></html>

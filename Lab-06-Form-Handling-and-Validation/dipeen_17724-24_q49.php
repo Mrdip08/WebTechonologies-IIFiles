@@ -1,0 +1,7 @@
+<?php
+// Question 49 — Profile Image Upload
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q49 - Profile Image Upload</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 49: Profile Image Upload</h1><p>Upload a PNG/JPEG/JPG profile image up to 500 KB.</p><hr>
+<?php $message='';if(isset($_FILES['image'])&&$_FILES['image']['error']!==UPLOAD_ERR_NO_FILE){$f=$_FILES['image'];$info=@getimagesize($f['tmp_name']);$mime=$info['mime']??'';$allowed=['image/png'=>'png','image/jpeg'=>'jpg'];if($f['error']!==UPLOAD_ERR_OK)$message='Upload error.';elseif($f['size']>500*1024)$message='Maximum file size is 500 KB.';elseif(!isset($allowed[$mime]))$message='Only PNG and JPEG images are allowed.';else{$dir=__DIR__.'/uploads';if(!is_dir($dir))mkdir($dir,0755,true);$name=bin2hex(random_bytes(8)).'.'.$allowed[$mime];$message=move_uploaded_file($f['tmp_name'],$dir.'/'.$name)?'Image uploaded successfully.':'Could not save image.';}} ?>
+<form method="post" enctype="multipart/form-data"><input type="file" name="image" accept="image/png,image/jpeg" required><button>Upload image</button></form><?=htmlspecialchars($message)?>
+</body></html>

@@ -1,0 +1,7 @@
+<?php
+// Question 22 — Simple Interest Calculator
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q22 - Simple Interest Calculator</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 22: Simple Interest Calculator</h1><p>Calculate simple interest and total amount from principal, rate and time entered in a form.</p><hr>
+<?php if(isset($_POST['principal'],$_POST['rate'],$_POST['time'])){$p=(float)$_POST['principal'];$r=(float)$_POST['rate'];$t=(float)$_POST['time'];if(min($p,$r,$t)<0)$error="Values cannot be negative.";else{$si=$p*$r*$t/100;$total=$p+$si;}} ?>
+<form method="post">Principal <input type="number" min="0" step="any" name="principal" required> Rate (%) <input type="number" min="0" step="any" name="rate" required> Time (years) <input type="number" min="0" step="any" name="time" required><button>Calculate</button></form><?php if(isset($error))echo $error;if(isset($si))echo "Simple interest: ".number_format($si,2)."<br>Total amount: ".number_format($total,2); ?>
+</body></html>

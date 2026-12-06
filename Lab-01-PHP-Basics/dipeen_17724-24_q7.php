@@ -1,0 +1,7 @@
+<?php
+// Question 07 — Football Team Points
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q07 - Football Team Points</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 07: Football Team Points</h1><p>Calculate football points (win=3, draw=1, loss=0) from an HTML form. Display games and points and reject negative values.</p><hr>
+<?php function teamPoints(int $w,int $d,int $l):int{return $w*3+$d;} if($_SERVER['REQUEST_METHOD']==='POST'){$w=(int)$_POST['wins'];$d=(int)$_POST['draws'];$l=(int)$_POST['losses'];if(min($w,$d,$l)<0)$error="Values cannot be negative.";else{$games=$w+$d+$l;$points=teamPoints($w,$d,$l);}} ?>
+<form method="post">Wins <input type="number" min="0" name="wins" required> Draws <input type="number" min="0" name="draws" required> Losses <input type="number" min="0" name="losses" required><button>Calculate</button></form><?php if(isset($error))echo $error;if(isset($games))echo "Games played: $games<br>Total points: $points"; ?>
+</body></html>

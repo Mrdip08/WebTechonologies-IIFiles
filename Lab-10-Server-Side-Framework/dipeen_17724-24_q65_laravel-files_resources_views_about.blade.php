@@ -1,0 +1,1 @@
+<!DOCTYPE html><html><head><title>About</title></head><body><nav><a href="/">Home</a> | <a href="/about">About</a> | <a href="/contact">Contact</a> | <a href="/student">Student</a></nav><h1>About</h1><p>This is the About page.</p></body></html>

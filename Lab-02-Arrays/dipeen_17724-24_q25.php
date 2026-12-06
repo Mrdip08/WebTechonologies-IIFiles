@@ -1,0 +1,6 @@
+<?php
+// Question 25 — PHP Array Functions
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q25 - PHP Array Functions</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 25: PHP Array Functions</h1><p>Demonstrate array functions for searching, sorting, counting and processing.</p><hr>
+<?php $numbers=[40,10,30,20,10];echo "Original: ".implode(', ',$numbers)."<br>Count: ".count($numbers)."<br>Search 30 index: ".array_search(30,$numbers,true);$asc=$numbers;sort($asc);echo "<br>Ascending: ".implode(', ',$asc);$desc=$numbers;rsort($desc);echo "<br>Descending: ".implode(', ',$desc);echo "<br>Sum: ".array_sum($numbers)."<br>Unique: ".implode(', ',array_unique($numbers)); ?>
+</body></html>

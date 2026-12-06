@@ -1,0 +1,6 @@
+<?php
+// Question 41 — Abstract Class and Interface
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q41 - Abstract Class and Interface</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 41: Abstract Class and Interface</h1><p>Demonstrate an abstract class and an interface and implement their methods.</p><hr>
+<?php interface Printable{public function printDetails():void;}abstract class Shape{abstract public function area():float;}class Rectangle extends Shape implements Printable{public function __construct(private float $w,private float $h){}public function area():float{return $this->w*$this->h;}public function printDetails():void{echo "Rectangle area: ".$this->area();}}$r=new Rectangle(5,4);$r->printDetails();?>
+</body></html>

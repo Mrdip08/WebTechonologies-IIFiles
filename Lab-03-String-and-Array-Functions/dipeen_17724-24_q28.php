@@ -1,0 +1,7 @@
+<?php
+// Question 28 — Name, Email and Palindrome Processing
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q28 - Name, Email and Palindrome Processing</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 28: Name, Email and Palindrome Processing</h1><p>Process name, email and sentence: trim whitespace, proper-case name, lowercase email, count words and test palindrome.</p><hr>
+<?php if(isset($_POST['name'],$_POST['email'],$_POST['sentence'])){$name=trim($_POST['name']);$email=strtolower(trim($_POST['email']));$sentence=trim($_POST['sentence']);$clean=preg_replace('/\s+/u','',$sentence);$pal=strtolower($clean)===strtolower(strrev($clean));} ?>
+<form method="post">Name <input name="name" required> Email <input type="email" name="email" required> Sentence <input name="sentence" required><button>Process</button></form><?php if(isset($pal)): ?>Name: <?=htmlspecialchars(ucwords(strtolower($name)))?><br>Email: <?=htmlspecialchars($email)?><br>Word count: <?=str_word_count($sentence)?><br>Palindrome? <?=$pal?'Yes':'No'?><?php endif; ?>
+</body></html>

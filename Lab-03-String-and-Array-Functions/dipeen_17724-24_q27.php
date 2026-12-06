@@ -1,0 +1,7 @@
+<?php
+// Question 27 — String Comparison, Search and Email Parts
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q27 - String Comparison, Search and Email Parts</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 27: String Comparison, Search and Email Parts</h1><p>Accept two strings and an email; compare/search/extract strings and separate email username/domain.</p><hr>
+<?php if(isset($_POST['a'],$_POST['b'],$_POST['email'],$_POST['find'])){$a=$_POST['a'];$b=$_POST['b'];$email=$_POST['email'];$find=$_POST['find'];$parts=explode('@',$email,2);} ?>
+<form method="post">String 1 <input name="a" required> String 2 <input name="b" required> Search substring <input name="find" required> Email <input type="email" name="email" required><button>Process</button></form><?php if(isset($parts)): ?>Equal? <?=strcmp($a,$b)===0?'Yes':'No'?><br>Substring position: <?=var_export(strpos($a,$find),true)?><br>First 3 chars: <?=htmlspecialchars(substr($a,0,3))?><br>Username: <?=htmlspecialchars($parts[0])?><br>Domain: <?=htmlspecialchars($parts[1]??'Invalid email')?><?php endif; ?>
+</body></html>

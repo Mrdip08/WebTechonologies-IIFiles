@@ -1,0 +1,7 @@
+<?php
+// Question 26 — String Analysis Form
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q26 - String Analysis Form</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 26: String Analysis Form</h1><p>Accept a sentence and show character/word counts, case conversion, reverse, trim, search position and replacement.</p><hr>
+<?php if(isset($_POST['sentence'])){$s=trim($_POST['sentence']);$word=trim($_POST['word']??'');$replace=$_POST['replace']??'';} ?>
+<form method="post"><textarea name="sentence" required></textarea><input name="word" placeholder="Word to find"><input name="replace" placeholder="Replace with"><button>Analyze</button></form><?php if(isset($s)): ?><h3>Results</h3>Characters: <?=mb_strlen($s)?><br>Words: <?=str_word_count($s)?><br>Uppercase: <?=htmlspecialchars(mb_strtoupper($s))?><br>Lowercase: <?=htmlspecialchars(mb_strtolower($s))?><br>Reverse: <?=htmlspecialchars(strrev($s))?><br>Trimmed: <?=htmlspecialchars($s)?><br>Position: <?=($word!==''?var_export(stripos($s,$word),true):'No search word')?> <br>Replaced: <?=htmlspecialchars($word!==''?str_ireplace($word,$replace,$s):$s)?><?php endif; ?>
+</body></html>

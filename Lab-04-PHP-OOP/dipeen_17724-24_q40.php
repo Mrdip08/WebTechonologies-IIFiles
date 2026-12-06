@@ -1,0 +1,6 @@
+<?php
+// Question 40 — Inheritance: Person, Student and Teacher
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q40 - Inheritance: Person, Student and Teacher</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 40: Inheritance: Person, Student and Teacher</h1><p>Demonstrate inheritance with Person, Student and Teacher classes.</p><hr>
+<?php class Person{public function __construct(public string $name,public int $age){}public function introduce():void{echo "Name: ".htmlspecialchars($this->name).", Age: {$this->age}<br>";}}class Student extends Person{public function study():void{echo "Student is studying.<br>";}}class Teacher extends Person{public function teach():void{echo "Teacher is teaching.<br>";}}$s=new Student('Ram',20);$t=new Teacher('Sita',35);$s->introduce();$s->study();$t->introduce();$t->teach();?>
+</body></html>

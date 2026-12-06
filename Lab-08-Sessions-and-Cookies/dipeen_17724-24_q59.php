@@ -1,0 +1,7 @@
+<?php
+// Question 59 — Login Form Validation
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q59 - Login Form Validation</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 59: Login Form Validation</h1><p>Create and validate a username/password login form.</p><hr>
+<?php $error='';if($_SERVER['REQUEST_METHOD']==='POST'){$username=trim($_POST['username']??'');$password=$_POST['password']??'';if($username==='admin'&&$password==='password123')$message='Login successful (demo only).';else $error='Invalid username or password.';} ?>
+<form method="post">Username <input name="username" required> Password <input type="password" name="password" required><button>Login</button></form><p><?=htmlspecialchars($error??'')?></p><p><?=htmlspecialchars($message??'')?></p><small>Demo credentials: admin / password123. Do not use hard-coded credentials in a real application.</small>
+</body></html>

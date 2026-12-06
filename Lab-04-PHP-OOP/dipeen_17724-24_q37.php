@@ -1,0 +1,6 @@
+<?php
+// Question 37 — Student Class and Object
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q37 - Student Class and Object</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 37: Student Class and Object</h1><p>Create a Student class with roll, name, course and marks; create and display an object.</p><hr>
+<?php class Student{public function __construct(public int $roll,public string $name,public string $course,public float $marks){}public function display():void{echo "Roll: {$this->roll}<br>Name: ".htmlspecialchars($this->name)."<br>Course: ".htmlspecialchars($this->course)."<br>Marks: {$this->marks}";}}$student=new Student(1,'Dipeen','BIM',85);$student->display();?>
+</body></html>

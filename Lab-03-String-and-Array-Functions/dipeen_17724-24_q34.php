@@ -1,0 +1,7 @@
+<?php
+// Question 34 — Word Frequency Counter
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q34 - Word Frequency Counter</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 34: Word Frequency Counter</h1><p>Convert a sentence into words and display total word count and frequency of each word.</p><hr>
+<?php if(isset($_POST['sentence'])){$words=preg_split('/\s+/u',strtolower(trim($_POST['sentence'])), -1, PREG_SPLIT_NO_EMPTY);$frequency=array_count_values($words);} ?>
+<form method="post"><textarea name="sentence" required></textarea><button>Count words</button></form><?php if(isset($frequency)): ?>Total words: <?=count($words)?><table border="1" cellpadding="6"><tr><th>Word</th><th>Frequency</th></tr><?php foreach($frequency as $word=>$count): ?><tr><td><?=htmlspecialchars($word)?></td><td><?=$count?></td></tr><?php endforeach; ?></table><?php endif; ?>
+</body></html>

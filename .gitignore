@@ -1,0 +1,9 @@
+# Local environment
+.env
+/vendor/
+/node_modules/
+.DS_Store
+*.log
+# Uploaded test files
+**/uploads/*
+!**/uploads/.gitkeep

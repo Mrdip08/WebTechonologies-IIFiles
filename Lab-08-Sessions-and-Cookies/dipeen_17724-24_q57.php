@@ -1,0 +1,7 @@
+<?php
+// Question 57 — Create and Read Cookie
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q57 - Create and Read Cookie</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 57: Create and Read Cookie</h1><p>Create a cookie containing a user name and display it on another page.</p><hr>
+<?php if(isset($_POST['name'])){setcookie('user_name',trim($_POST['name']),time()+3600,'/');header('Location: '.$_SERVER['PHP_SELF'].'?page=read');exit;} ?>
+<?php if(($_GET['page']??'')==='read'): ?><h2>Cookie Reading Page</h2><?php if(isset($_COOKIE['user_name']))echo 'Stored name: '.htmlspecialchars($_COOKIE['user_name']);else echo 'Cookie not found. Create it first.'; ?><p><a href="?">Back</a></p><?php else: ?><form method="post">Your name <input name="name" required><button>Save cookie</button></form><p><a href="?page=read">Open the other page to read the cookie</a></p><?php endif; ?>
+</body></html>

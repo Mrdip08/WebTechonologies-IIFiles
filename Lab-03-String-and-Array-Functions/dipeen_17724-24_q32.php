@@ -1,0 +1,7 @@
+<?php
+// Question 32 — Associative Student Marks Sorting
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q32 - Associative Student Marks Sorting</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 32: Associative Student Marks Sorting</h1><p>Display keys and values and sort an associative student-marks array by name and marks in both directions.</p><hr>
+<?php $marks=['Ram'=>80,'Sita'=>92,'Hari'=>75,'Gita'=>88];$byName=$marks;ksort($byName);$byNameDesc=$marks;krsort($byNameDesc);$byMarks=$marks;asort($byMarks);$byMarksDesc=$marks;arsort($byMarksDesc);function table($a){echo '<table border="1" cellpadding="6"><tr><th>Student</th><th>Marks</th></tr>';foreach($a as $n=>$m)echo '<tr><td>'.htmlspecialchars($n).'</td><td>'.$m.'</td></tr>';echo '</table>';} ?>
+Keys: <?=implode(', ',array_keys($marks))?><br>Values: <?=implode(', ',array_values($marks))?><h3>Name ascending</h3><?php table($byName)?><h3>Name descending</h3><?php table($byNameDesc)?><h3>Marks ascending</h3><?php table($byMarks)?><h3>Marks descending</h3><?php table($byMarksDesc)?>
+</body></html>

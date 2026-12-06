@@ -1,0 +1,7 @@
+<?php
+// Question 33 — array_slice and array_splice
+?>
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Q33 - array_slice and array_splice</title><style>body{font-family:Arial,sans-serif;max-width:900px;margin:30px auto;padding:0 16px;line-height:1.55;color:#222}input,select,textarea,button{padding:8px;margin:5px 3px}button{cursor:pointer}table{border-collapse:collapse;margin:12px 0}th,td{padding:8px;border:1px solid #999}textarea{min-width:260px;min-height:70px}</style></head><body><h1>Question 33: array_slice and array_splice</h1><p>Demonstrate array_slice() and array_splice() to extract, remove and replace student names.</p><hr>
+<?php $students=['Ram','Sita','Hari','Gita','Mina','Nabin','Asha','Bikash','Anil','Rita'];$slice=array_slice($students,2,4);$removed=$students;array_splice($removed,2,2);$replaced=$students;array_splice($replaced,2,2,['Kiran','Puja']);function out($a){return htmlspecialchars(implode(', ',$a));} ?>
+Before: <?=out($students)?><br>array_slice (index 2, 4 items): <?=out($slice)?><br>After removal using array_splice: <?=out($removed)?><br>After replacement using array_splice: <?=out($replaced)?>
+</body></html>

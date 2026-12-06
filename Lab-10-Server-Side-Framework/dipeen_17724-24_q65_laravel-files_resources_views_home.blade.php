@@ -1,0 +1,1 @@
+<!DOCTYPE html><html><head><title>Home</title></head><body><nav><a href="/">Home</a> | <a href="/about">About</a> | <a href="/contact">Contact</a> | <a href="/student">Student</a></nav><h1>Home</h1><p>Welcome to the Web Technology II Laravel lab.</p></body></html>
